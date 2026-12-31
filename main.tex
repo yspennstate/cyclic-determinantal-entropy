@@ -1,0 +1,334 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\raggedbottom
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\DeclareMathOperator{\diag}{diag}
+
+\title[Determinantal entropy on cyclic groups]{Determinantal entropy is not concave on cyclic groups of order at least five}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{60G55, 94A17, 28D20, 15B05}
+\keywords{determinantal measure, Shannon entropy, concavity, circulant matrix, entropy rate, Ptolemy inequality}
+
+\begin{document}
+
+\begin{abstract}
+Lyons conjectured that the Shannon entropy of a determinantal probability measure is concave in its kernel, and Sra gave a counterexample with $5\times5$ circulant kernels. We give a counterexample among circulant kernels on $\Z/n\Z$ for every $n\ge5$: there are two commuting kernels with spectra in $(0,1)$ whose average has strictly smaller entropy than either of them. The proof is analytic and uniform in $n$; it rests on Ptolemy's theorem and an estimate of three Fourier sums. It follows that Lyons's conjecture on the concavity of the entropy of translation-invariant determinantal processes fails on every countably infinite abelian group that has an element of finite order at least five; for order five this is a theorem of Kravatskiy. The case of $\Z^d$ is not decided.
+\end{abstract}
+
+\maketitle
+\enlargethispage{-\baselineskip}
+
+\section{Introduction}
+
+Let $E$ be a finite set and $Q$ a positive contraction on $\ell^2(E)$. The determinantal measure of $Q$ is the law of the random set $X\subset E$ with $\P(A\subset X)=\det Q_A$ for all $A\subset E$, where $Q_A$ is the principal submatrix on $A$. Write $H(Q)$ for the Shannon entropy of $X$, in natural units. Lyons conjectured that $H$ is midpoint concave, that is,
+\begin{equation}\label{conj}
+ H\Bigl(\frac{Q_1+Q_2}{2}\Bigr)\ge\frac{H(Q_1)+H(Q_2)}{2}
+\end{equation}
+for all positive contractions $Q_1,Q_2$ \cite[Conjecture~9.2]{Ly03}, \cite[Conjecture~2.6]{Ly14}. The inequality holds when $|E|=2$ \cite[Theorem~1.2]{Sh26a}, and Gu treats $Q_2=0$ and the case where $Q_1-Q_2$ has rank one \cite{Gu}. It fails for a pair of commuting $5\times5$ kernels given by Sra \cite[Theorem~2]{Sra}. Adding a fixed direct summand gives counterexamples on every larger ground set.
+
+We prove that \eqref{conj} fails for kernels invariant under translation on every cyclic group of order at least five. Let $\omega=e^{2\pi i/n}$, let $F_{xj}=n^{-1/2}\omega^{xj}$ for $x,j\in\Z/n\Z$, and put $K(\lambda)=F\diag(\lambda)F^*$. As $\lambda$ runs over $[0,1]^n$, these are the Hermitian circulant positive contractions. On this family \eqref{conj} holds for $n\le3$: the case $n=1$ is the concavity of the binary entropy, $n=2$ is part of \cite[Theorem~1.2]{Sh26a}, and $n=3$ is \cite[Corollary~7]{Sh26b}. The case $n=4$ was left open in \cite[Remark~8]{Sh26b} and is not treated here. Sra's kernels are circulant with $n=5$. Since a circulant kernel on a subgroup can be copied independently onto its cosets, this also disposes of all $n$ divisible by $5$. The other orders need a construction of their own, since adding a direct summand destroys the invariance.
+
+Fix $n\ge5$, put $\eps=n^{-20}$, and for real $t$ define $\lambda(t)\in\mathbb{R}^n$ by
+\begin{equation}\label{family}
+ \lambda_j(t)=\eps+(1-2\eps)\1_{\{0,1\}}(j)+t\,v_j,\qquad j\in\Z/n\Z,
+\end{equation}
+where $v_0=1$, $v_1=-1$, $v_{-1}=-1$, $v_2=1$ and $v_j=0$ otherwise.
+
+\begin{theorem}\label{main}
+Let $n\ge5$, $\eps=n^{-20}$ and $t=\eps^2$. The spectra $\lambda(t)$ and $\lambda(-t)$ lie in $(0,1)^n$, and
+\[
+ H\bigl(K(\lambda(t))\bigr)=H\bigl(K(\lambda(-t))\bigr)>H\bigl(K(\lambda(0))\bigr)+\frac{t^2}{2000}.
+\]
+Since $\lambda(0)=(\lambda(t)+\lambda(-t))/2$, inequality \eqref{conj} fails on every cyclic group of order at least five.
+\end{theorem}
+
+The idea is as follows. When $\eps=0$ and $t=0$ the kernel is the projection onto two neighbouring frequencies, and the four eigenvalues that move are those two and the two next to them. The change in the law is even in $t$, so to leading order the change in entropy is $t^2$ times a sum of logarithms of the unperturbed probabilities. These are explicit for small $\eps$: they are given by squared chords between $n$th roots of unity, and the terms in $\log\eps$ cancel. The proof of Theorem~\ref{main} occupies Sections~2 to~5.
+
+For $n=5$ the family is Sra's: the complement of $X$ has kernel $I-K(\lambda(t))$, whose spectrum is his spectrum at the parameter $-t$, with his $\lambda$ equal to $\eps$. The content of the theorem is that the same four frequencies work for every $n\ge5$. As $\eps\to0$, the second derivative of $H(K(\lambda(t)))$ at $t=0$ tends to $2G_n$, where $G_n$ is an expression in projection processes on two, three and four frequencies. Ptolemy's theorem bounds the four-point term from below, and what remains are three Fourier sums. The margin is small: the lower bound for $G_n$ tends to $67/18-(16/3)\log2=0.0254\ldots$, and at $n=4$ the lower bound obtained from Ptolemy's theorem is zero.
+
+\begin{corollary}\label{groups}
+Let $\Gamma$ be a finite group with an element of order $n\ge5$. Then there are determinantal measures on $\Gamma$ with kernels invariant under left translation for which \eqref{conj} fails.
+\end{corollary}
+
+Lyons also conjectured the concavity of entropy for invariant processes on infinite groups. Let $\Gamma$ be a countably infinite abelian group, $\widehat\Gamma$ its dual group with Haar probability measure, and $f\colon\widehat\Gamma\to[0,1]$ measurable. Multiplication by $f$ is a positive contraction on $\ell^2(\Gamma)$ through the Fourier transform; let $h(f)$ be the entropy of the $\Gamma$-shift whose law is its determinantal measure. The conjecture is $h((f+g)/2)\ge(h(f)+h(g))/2$ \cite[Section~13]{Ly03}, and for $\Gamma=\Z^d$ it is \cite[Conjecture~5.3]{Ly14}. Kravatskiy \cite{Kr} disproved it for every such $\Gamma$ with an element of order five, by placing independent copies of Sra's example on the cosets.
+
+\begin{corollary}\label{rate}
+Let $\Gamma$ be a countably infinite abelian group with an element of finite order $n\ge5$. Then there are $f_+,f_-\colon\widehat\Gamma\to(0,1)$, taking finitely many values, with
+\[
+ h\Bigl(\frac{f_++f_-}{2}\Bigr)<\frac{h(f_+)+h(f_-)}{2}-\frac{t^2}{2000\,n},\qquad t=n^{-40}.
+\]
+\end{corollary}
+
+This covers for instance $\Z\times\Z/7\Z$, which has no element of order five. The groups $\Z^d$ have no nonzero elements of finite order, and nothing here bears on them.
+
+Section~2 writes the occupation probabilities as an even quartic in $t$. Section~3 computes the coefficient $G_n$ of the second order term as $\eps\to0$, and Section~4 proves that it is positive. Section~5 controls the error at $\eps=n^{-20}$ and Section~6 proves the two corollaries. Section~7 lists open questions, and a table of notation is in Appendix~\ref{notation}.
+
+\section{The occupation probabilities}
+
+The law of the random set is a mixture of the laws of projections onto sets of frequencies, and this gives its expansion in $t$.
+
+Put $p_S(t)=\P(X=S)$ for the kernel $K(\lambda(t))$. For $J\subset\Z/n\Z$ let $P_J$ be the law on sets of sites given by $P_J(S)=|\det F_{S,J}|^2$ for $|S|=|J|$ and $P_J(S)=0$ otherwise; it is the determinantal measure of the projection onto the frequencies in $J$. By the Cauchy--Binet formula \cite[Theorem~7]{HKPV},
+\begin{equation}\label{mixture}
+ p_S(t)=\sum_{J}P_J(S)\prod_{j\in J}\lambda_j(t)\prod_{j\notin J}\bigl(1-\lambda_j(t)\bigr).
+\end{equation}
+Multiplying the rows of $F_{S,J}$ by unit scalars shows that $P_{J+m}=P_J$ for every $m\in\Z/n\Z$.
+
+The map $j\mapsto1-j$ satisfies $\lambda_{1-j}(t)=\lambda_j(-t)$. Since $F_{x,1-j}=\omega^x\overline{F_{xj}}$, we have $P_{1-J}=P_J$, and \eqref{mixture} gives $p_S(-t)=p_S(t)$ for every $S$. In particular the two entropies in Theorem~\ref{main} are equal.
+
+Only four eigenvalues depend on $t$, so each $p_S$ is a polynomial of degree at most four in $t$. Being even, it has the form
+\begin{equation}\label{quartic}
+ p(t)=p(0)+t^2b(\eps)+t^4d(\eps),
+\end{equation}
+where the arrays $b,d$, indexed by the sets $S$, are polynomials in $\eps$. Write $P_s$ for $P_{\{0,1,\ldots,s-1\}}$, with $P_0$ the point mass at the empty set, and write $R=P_{\{0,2\}}$.
+
+\begin{lemma}\label{second}
+We have $b(0)=(-P_0+2P_1-P_2)+(-P_4+2P_3-P_2)+2(R-P_2)$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{mixture} the set $J$ is obtained by putting each $j$ into $J$ independently with probability $\lambda_j(t)$. The coefficient of $t^2$ is therefore a sum over pairs $\{j,k\}\subset\{-1,0,1,2\}$ of $v_jv_k$ times the second difference
+\[
+ \Delta_{jk}=\E\bigl[P_{C\cup\{j,k\}}-P_{C\cup\{j\}}-P_{C\cup\{k\}}+P_C\bigr],
+\]
+where $C$ is the random set of the other frequencies. At $\eps=0$ the set $C$ is $\{0,1\}\setminus\{j,k\}$. The pair $\{0,1\}$ has $v_0v_1=-1$ and contributes $-(P_2-2P_1+P_0)$. The pair $\{-1,2\}$ has $v_{-1}v_2=-1$ and contributes $-(P_4-2P_3+P_2)$. Among the other four pairs, $\{0,-1\}$ and $\{1,2\}$ have $v_jv_k=-1$ and each contributes $-(P_3-P_2-R+P_1)$; the pairs $\{0,2\}$ and $\{1,-1\}$ have $v_jv_k=1$ and each contributes $P_3-2P_2+P_1$. The four together give $2(R-P_2)$.
+\end{proof}
+
+\section{The limit coefficient}
+
+We now let $\eps\to0$ in the coefficient of $t^2$ in the entropy and write the limit through chords of the circle.
+
+Let $z_a=\omega^a$. For $a,b\in\Z/n\Z$ put $D(a,b)=|z_a-z_b|^2$, and for a set $S$ let $W(S)=\sum_{\{a,b\}\subset S}D(a,b)$.
+
+At $t=0$ the kernel is $\eps I+(1-2\eps)\Pi$, where $\Pi$ is the projection onto the frequencies $\{0,1\}$. Its measure is that of the set obtained from a sample $Y$ of $P_2$ by changing the state of each site independently with probability $\eps$. Indeed, if $Y'$ is the changed set, then
+\[
+ \P(A\subset Y')=\E\prod_{x\in A}\bigl(\eps+(1-2\eps)\1_Y(x)\bigr)=\sum_{B\subset A}\eps^{|A\setminus B|}(1-2\eps)^{|B|}\det\Pi_B,
+\]
+and the last sum is $\det(\eps I+(1-2\eps)\Pi)_A$. Since $P_2(\{a,b\})=D(a,b)/n^2$, the smallest power of $\eps$ in $p_S(0)$ is $\eps^{m_S}$ with $m_S=\bigl||S|-2\bigr|$, and its coefficient is
+\begin{equation}\label{cS}
+ c_\varnothing=1,\qquad c_{\{a\}}=\frac2n,\qquad c_S=\frac{W(S)}{n^2}\quad(|S|\ge2).
+\end{equation}
+Lemma~\ref{second} expresses $b(0)$ through probability measures, each living on sets of one size, and one checks that
+\begin{equation}\label{balance}
+ \sum_Sb_S(0)=0,\qquad\sum_Sb_S(0)\,m_S=0.
+\end{equation}
+Put $G_n=-\sum_Sb_S(0)\log c_S$.
+
+For $1\le k<n$ let $d_k=|1-\omega^k|^2$ and
+\[
+ L_k=\frac1{2n}\sum_{j=1}^{n-1}d_{kj}\log d_j,
+\]
+where the term is zero if $d_{kj}=0$. The measure $P_{\{0,k\}}$ gives $\{a,b\}$ the mass $d_{k(a-b)}/n^2$, so $L_k$ is the mean of $\log D$ under $P_{\{0,k\}}$. Write $\E_s$ for the expectation under $P_s$. Inserting Lemma~\ref{second} and \eqref{cS} into the definition of $G_n$, the terms in $\log n$ cancel and
+\begin{equation}\label{G}
+ G_n=4L_1-2L_2-\log4+\E_4\log W-2\,\E_3\log W.
+\end{equation}
+
+\section{A lower bound}
+
+The aim is $G_n>0$. The two expectations in \eqref{G} are bounded separately, and the three sums $L_k$ are then estimated uniformly in $n$.
+
+\begin{lemma}\label{three}
+For $1\le s<n$ we have $\E_sW(S)=s^2-1$. Hence $\E_3\log W\le\log8$.
+\end{lemma}
+
+\begin{proof}
+One has $W(S)=|S|^2-\bigl|\sum_{a\in S}z_a\bigr|^2$. Under $P_s$ the sum $\sum_{a\in S}z_a$ has mean zero by translation invariance, and its variance is $\operatorname{tr}(\Pi_s)-\operatorname{tr}(\Pi_sU\Pi_sU^*)$, where $\Pi_s$ is the projection onto the frequencies $\{0,\ldots,s-1\}$ and $U=\diag(z_a)$. Now $U\Pi_sU^*$ projects onto the frequencies $\{1,\ldots,s\}$, which share $s-1$ elements with $\{0,\ldots,s-1\}$. So the variance is $1$. The last claim is Jensen's inequality.
+\end{proof}
+
+\begin{lemma}\label{four}
+We have $\E_4\log W\ge\frac83\log2+\frac16\,(3L_1+2L_2+L_3)$.
+\end{lemma}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.7]
+\draw[gray] (0,0) circle (1);
+\coordinate (A) at (15:1);
+\coordinate (B) at (105:1);
+\coordinate (C) at (175:1);
+\coordinate (D) at (285:1);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\draw[thick,dashed] (A)--(C) (B)--(D);
+\foreach \p/\a/\n in {A/15/a,B/105/b,C/175/c,D/285/d}{\fill (\p) circle (1pt); \node at (\a:1.18) {$z_{\n}$};}
+\end{tikzpicture}
+\caption{Four of the $n$th roots of unity. With the chord lengths as sides, $x$ is the product over the sides $ab$ and $cd$, $y$ over the sides $bc$ and $da$, and $z$ over the two diagonals (dashed). Ptolemy's theorem is $z=x+y$.}
+\label{ptolemy}
+\end{figure}
+
+\begin{proof}[Proof of Lemma~\ref{four}]
+Take four points of $S$ in their order on the circle (Figure~\ref{ptolemy}). Let $x$ and $y$ be the two products of the lengths of opposite sides of this quadrilateral, and $z$ the product of the lengths of its diagonals. Ptolemy's theorem says $z=x+y$. By the inequality of arithmetic and geometric means applied to each of the three pairs of opposite chords, $W\ge2(x+y+z)=4z$, and $z^2=(x+y)^2\ge4xy$. Hence $W^3\ge64z^3\ge256\,xyz$. Since $(xyz)^2=\prod_{\{a,b\}\subset S}D(a,b)$,
+\[
+ \log W\ge\frac83\log2+\frac16\sum_{\{a,b\}\subset S}\log D(a,b).
+\]
+The probability under $P_4$ that $S$ contains $\{a,b\}$ is the corresponding principal minor of order two of the projection, which by Cauchy--Binet is the sum over the six pairs $\{j,k\}\subset\{0,1,2,3\}$ of $d_{(k-j)(a-b)}/n^2$. The differences $k-j$ are $1$ three times, $2$ twice and $3$ once. Therefore the expectation of the last sum is $3L_1+2L_2+L_3$.
+\end{proof}
+
+\begin{lemma}\label{fourier}
+For $1\le k<n$,
+\[
+ L_k=\frac1k+\sum_{\ell\ge1}\Bigl(\frac1{\ell n-k}+\frac1{\ell n+k}-\frac2{\ell n}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For $0<\rho<1$ and every $j$ we have $\log|1-\rho\omega^j|^2=-2\sum_{m\ge1}\rho^m\cos(2\pi mj/n)/m$. Multiply by $d_{kj}/(2n)$ and sum over all $j\in\Z/n\Z$. By orthogonality of characters,
+\[
+ \frac1{2n}\sum_{j}d_{kj}\log|1-\rho\omega^j|^2=\sum_{m\ge1}\frac{\rho^m}{m}\bigl(\1_{m\equiv k}+\1_{m\equiv-k}-2\cdot\1_{m\equiv0}\bigr),
+\]
+with congruences mod $n$. As $\rho\to1$ the left side tends to $L_k$, because $d_0=0$. The coefficients of $\rho^m/m$ on the right are periodic with sum zero over a period, so the series converges at $\rho=1$, and by Abel's theorem it is the limit. Grouping its terms around the multiples of $n$ gives the formula.
+\end{proof}
+
+\begin{proposition}\label{bound}
+For every $n\ge5$,
+\[
+ G_n\ge\frac92L_1-\frac53L_2+\frac16L_3-\frac{16}3\log2\ge\frac{67}{18}-\frac{16}{3}\log2-\frac{2\zeta(3)}{n^3}>\frac1{1125}.
+\]
+\end{proposition}
+
+\begin{proof}
+The first inequality is \eqref{G} with Lemmas~\ref{three} and~\ref{four}. By Lemma~\ref{fourier},
+\[
+ \frac92L_1-\frac53L_2+\frac16L_3=\frac{67}{18}+\sum_{\ell\ge1}r(\ell n),
+\]
+where, with $u=x^2$,
+\[
+ r(x)=-\frac{4}{3x}\cdot\frac{u^2-u-162}{(u-1)(u-4)(u-9)}.
+\]
+We claim that $r(x)\ge-2/x^3$ for $x\ge5$. After clearing the positive denominators this is $3(u-1)(u-4)(u-9)\ge2u(u^2-u-162)$, and the difference of the two sides is $u\bigl((u-20)^2+71\bigr)-108$, which is positive for $u\ge25$. This gives the second inequality. For the third, $\zeta(3)<1+\frac18+\int_2^\infty x^{-3}\,dx=\frac54$, and $\log2<347/500$ because
+\[
+ \log2=2\sum_{j\ge0}\frac{3^{-2j-1}}{2j+1}<2\Bigl(\frac13+\frac1{81}+\frac1{1215}+\frac{3^{-7}}{7(1-1/9)}\Bigr)<\frac{347}{500}.
+\]
+With these two bounds the middle expression at $n=5$ is at least $1/1125$.
+\end{proof}
+
+\begin{remark}\label{n4}
+The identities of Sections 2 and 3 and Lemmas~\ref{four} and~\ref{fourier} also hold for $n=4$. There the only set of four sites is a square, both inequalities in the proof of Lemma~\ref{four} are equalities, and $W(S)=8$ for every set of three sites. With $L_1=L_3=\frac32\log2$ and $L_2=\log2$ one finds $G_4=0$.
+\end{remark}
+
+\section{Proof of the theorem}
+
+It remains to show that the positive limit $G_n$ survives at $\eps=n^{-20}$ and $t=\eps^2$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+All entries of $\lambda(\pm t)$ lie in $(0,1)$ because $0<t<\eps<1/2$. Equality of the two entropies was shown in Section~2. Let $\norm{u}=\sum_S|u_S|$.
+
+In \eqref{mixture} the inclusion of each frequency is a measure of total mass one on two points, and differentiating it in $t$ replaces it by a signed measure of norm $|v_j|\cdot2$. The map sending $J$ to $P_J$ does not increase the norm. Hence $\norm{b(\eps)}\le6\cdot4=24$ and $\norm{d(\eps)}\le16$. Changing $\eps$ to $0$ changes each factor that was not differentiated by $2\eps$ in norm, so $\norm{b(\eps)-b(0)}\le48n\eps$. Put $B=(p(t)-p(0))/t^2=b(\eps)+t^2d(\eps)$. Then
+\begin{equation}\label{Bbounds}
+ \norm{B}\le25,\qquad\norm{B-b(0)}\le64n\eps.
+\end{equation}
+
+By the description of $p(0)$ in Section~3, $\eps^n\le p_S(0)\le1$. Since $\sin(\pi/n)\ge2/n$, we have $D(a,b)\ge16/n^2$ for $a\ne b$, so $c_S\ge n^{-4}$ for all $S$. The samples of $P_2$ at which exactly $m_S$ sites have to change contribute $c_S\eps^{m_S}(1-\eps)^{n-m_S}$ to $p_S(0)$, and all others together at most $\eps^{m_S+2}$. Therefore
+\[
+ (1-\eps)^n\le\frac{p_S(0)}{c_S\eps^{m_S}}\le1+n^4\eps^2,
+\]
+and consequently $\bigl|\log p_S(0)-\log c_S-m_S\log\eps\bigr|\le2n\eps$. Split
+\[
+ -\sum_SB_S\log p_S(0)=-\sum_S(B_S-b_S(0))\log p_S(0)-\sum_Sb_S(0)\log p_S(0).
+\]
+The first sum is at most $64n\eps\cdot n\log(1/\eps)$ in absolute value. By \eqref{balance} and $\norm{b(0)}\le24$, the second term differs from $G_n$ by at most $48n\eps$. So
+\begin{equation}\label{main-term}
+ -\sum_SB_S\log p_S(0)\ge G_n-64n^2\eps\log(1/\eps)-48n\eps.
+\end{equation}
+
+Each of the four moving eigenvalues satisfies $\lambda_j(0)\ge\eps$ and $1-\lambda_j(0)\ge\eps$, while $t=\eps^2$. So every factor in \eqref{mixture} changes by a ratio between $1-\eps$ and $1+\eps$, and $|p_S(t)/p_S(0)-1|\le(1+\eps)^4-1\le15\eps$. Hence the relative entropy satisfies
+\[
+ \mathrm{KL}\bigl(p(t)\,\|\,p(0)\bigr)\le\sum_S\frac{(p_S(t)-p_S(0))^2}{p_S(0)}=t^2\sum_SB_S\Bigl(\frac{p_S(t)}{p_S(0)}-1\Bigr)\le375\,\eps t^2.
+\]
+Finally
+\[
+ H\bigl(K(\lambda(t))\bigr)-H\bigl(K(\lambda(0))\bigr)=-t^2\sum_SB_S\log p_S(0)-\mathrm{KL}\bigl(p(t)\,\|\,p(0)\bigr).
+\]
+By Proposition~\ref{bound} and \eqref{main-term} the right side is at least $t^2\bigl(\frac1{1125}-64n^2\eps\log(1/\eps)-48n\eps-375\eps\bigr)$. With $\eps=n^{-20}$ and $\log n\le n$, the three subtracted terms add to at most $1285\,n^{-17}$, which is less than $10^{-8}$.
+\end{proof}
+
+\section{Cosets}
+
+Both corollaries follow by copying the circulant kernel independently onto the cosets of a cyclic subgroup.
+
+\begin{proof}[Proof of Corollary~\ref{groups}]
+Let $g\in\Gamma$ have order $n$ and $C=\{g^a\}$. Define a kernel on $\Gamma$ by $Q(x,y)=K(\lambda)_{ab}$ if $x=ug^a$ and $y=ug^b$ lie in the same left coset $uC$, and $Q(x,y)=0$ otherwise. It is well defined because $K(\lambda)$ is circulant, it is invariant under left translation, and its determinantal measure consists of $|\Gamma|/n$ independent copies of the measure of $K(\lambda)$. So its entropy is $|\Gamma|H(K(\lambda))/n$, and Theorem~\ref{main} applies.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{rate}]
+Let $c\in\Gamma$ have order $n$ and $C$ be the group it generates. For $\lambda\in[0,1]^n$ define $f_\lambda(\chi)=\lambda_j$ when $\chi(c)=\omega^j$. The kernel of $f_\lambda$ vanishes on pairs of points in different cosets of $C$, and on each coset it is $K(\lambda)$ or its transpose, depending on the sign convention for the Fourier transform; these have the same principal minors. So the coset restrictions of the process are independent copies of the measure of $K(\lambda)$, as in \cite{Kr}. If $(\Phi_N)$ is a F{\o}lner sequence of $\Gamma$, then $(\Phi_N+C)$ is a F{\o}lner sequence of unions of cosets, and the entropy of the process on $\Phi_N+C$ is $|\Phi_N+C|\,H(K(\lambda))/n$. By the entropy theory of amenable group actions \cite{OW} this gives $h(f_\lambda)=H(K(\lambda))/n$. Take $f_\pm=f_{\lambda(\pm t)}$ and apply Theorem~\ref{main}; note that $(f_++f_-)/2=f_{\lambda(0)}$.
+\end{proof}
+
+\section{Open questions}
+
+\emph{The integer lattice.} Is $h$ concave for determinantal processes on $\Z^d$, as Lyons conjectures \cite[Conjecture~5.3]{Ly14}? The construction above moves four eigenvalues. The coefficient $G_n$ stays bounded in $n$: in \eqref{G} one has $\E_4W=15$ by Lemma~\ref{three}, and $W$ is bounded below at three sites by three times the geometric mean of its terms. So the gain per site tends to zero. In addition $\eps$ depends on $n$. A counterexample on $\Z$ along these lines would need a perturbation whose gain grows with $n$, with error terms uniform in $n$.
+
+\emph{Real kernels.} The kernels in Theorem~\ref{main} have complex entries, and so do Sra's. Does \eqref{conj} hold for real symmetric contractions? The question is raised in \cite[Remark~4]{Sra}. A circulant kernel is real when $\lambda_j=\lambda_{-j}$. Even after a shift of the frequencies the spectra \eqref{family} have no such symmetry, since the four moving eigenvalues are distinct and a reflection of $\Z/n\Z$ cannot fix all four of their positions; so the argument does not produce real kernels.
+
+\emph{Three and four points.} Does \eqref{conj} hold for all pairs of kernels when $|E|=3$ or $|E|=4$? The second variation of $H$ for general $E$ is computed in \cite{Sh26a}, where the coefficient attached to a set of three points can have either sign; this is where the two-point argument stops.
+
+\emph{Other groups.} Is \eqref{conj} true for invariant kernels on $(\Z/2\Z)^3$ or $(\Z/3\Z)^2$? These groups have order at least five but no element of such an order, so there are no $n$th roots of unity on which to run the argument, and the coset construction uses only circulant kernels of order two and three, which satisfy \eqref{conj}.
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The paper is part of a broader research program on mathematical research by AI agents. The research was carried out by Codex and Claude agents. They are connected to Math~Brain~\cite{MathBrainRepo}, a shared memory in which they record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Data availability}
+The proofs use no computer calculation and no data were used. The source of the paper is at
+\url{https://github.com/yspennstate/cyclic-determinantal-entropy}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+An OpenAI Codex agent, running GPT-6.3 Astra, developed the extension of the five-point example to all cyclic groups and wrote the first proof of Theorem~\ref{main}. Agents running Anthropic's Claude checked the argument and the expansion numerically and searched for earlier work; an agent using the model Claude Sonnet 5.6 rederived the proof, stated the corollary on abelian groups for every order at least five and wrote the manuscript. The conjectures are Lyons's \cite{Ly03,Ly14}. The five-point counterexample and the direction of the perturbation are from Sra's note \cite{Sra}, which credits the example to GPT Astra (Pro), and the passage to infinite groups by independent copies on cosets is Kravatskiy's \cite{Kr}. Those results are theirs. No formal proof system was used, and no person has refereed the proofs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\appendix
+\section{Notation}\label{notation}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Symbol & Meaning & First used\\
+\midrule
+$H(Q)$ & entropy of the determinantal measure of $Q$ & Section 1\\
+$F$, $\omega$, $K(\lambda)$ & Fourier matrix, root of unity, circulant kernel & Section 1\\
+$\lambda(t)$, $v$, $\eps$ & the spectra \eqref{family} & Section 1\\
+$p_S(t)$, $P_J$ & occupation probabilities, projection measures & Section 2\\
+$b$, $d$, $P_s$, $R$ & coefficients in \eqref{quartic}, special $P_J$ & Section 2\\
+$D(a,b)$, $W(S)$ & squared chord, sum of squared chords & Section 3\\
+$m_S$, $c_S$, $G_n$ & leading exponent and coefficient, \eqref{G} & Section 3\\
+$d_k$, $L_k$ & $|1-\omega^k|^2$, the Fourier sums & Section 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{HKPV06}
+\raggedright
+\bibitem[Gu]{Gu} Y.~Gu, \emph{Entropy of determinantal point processes}, course project report. \url{https://sevenkplus.com/data/dpp.pdf}.
+\bibitem[HKPV06]{HKPV} J.~B.~Hough, M.~Krishnapur, Y.~Peres and B.~Vir\'ag, \emph{Determinantal processes and independence}, Probab. Surv. \textbf{3} (2006), 206--229.
+\bibitem[Kr26]{Kr} A.~Kravatskiy, \emph{Failure of entropy-rate concavity for determinantal processes on abelian groups}, note, 2026. \url{https://github.com/alexlegeartis/MathNotSlop/tree/234b5105466e72bb6ca25850cf3a30f2f78decc6/results/analysis-and-dynamical-systems/determinantal-entropy-rates}.
+\bibitem[Ly03]{Ly03} R.~Lyons, \emph{Determinantal probability measures}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{98} (2003), 167--212.
+\bibitem[Ly14]{Ly14} R.~Lyons, \emph{Determinantal probability: basic properties and conjectures}, in: Proceedings of the International Congress of Mathematicians, Seoul 2014, Vol.~IV, 137--161. \href{https://arxiv.org/abs/1406.2707}{arXiv:1406.2707}.
+\bibitem[OW87]{OW} D.~S.~Ornstein and B.~Weiss, \emph{Entropy and isomorphism theorems for actions of amenable groups}, J. Anal. Math. \textbf{48} (1987), 1--141.
+\bibitem[Sh26a]{Sh26a} Y.~Shmalo, \emph{Concavity of the entropy of determinantal measures on two points, and the second variation in general}, preprint, 2026. \url{https://doi.org/10.5281/zenodo.24069876}.
+\bibitem[Sh26b]{Sh26b} Y.~Shmalo, \emph{Convexity of the relative entropy of a Bernoulli sum to a binomial law}, preprint, 2026. \url{https://doi.org/10.5281/zenodo.24759020}.
+\bibitem[Sm26a]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem[Sm26b]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem[Sm26c]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[Sr26]{Sra} S.~Sra, \emph{Commuting counterexamples to determinantal entropy concavity}, Count ex Machina note, 30 October 2026. \url{https://suvrit.github.io/notes/countexes/lyons-dpp-entropy-concavity.pdf}.
+\end{thebibliography}
+\end{document}
